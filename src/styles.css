@@ -1,5 +1,32 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Minimal global styles (tailwind directives removed so the dev server can build).
+	 The app components include their own mobile-friendly styles via utility classes
+	 in templates. Replace this with Tailwind directives later if you want full
+	 Tailwind integration. */
 
-/* You can add global styles to this file, and also import other style files */
+html, body {
+	height: 100%;
+	margin: 0;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+	background: #f8fafc;
+	color: #0f172a;
+}
+
+.app-center {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 100vh;
+}
+
+.btn-primary {
+	background-color: #2563eb;
+	color: white;
+	padding: 0.75rem 1.25rem;
+	border-radius: 0.5rem;
+	border: none;
+}
+
+.btn-primary:active { opacity: 0.9 }
+
+/* Simple responsive container */
+.container-sm { max-width: 375px; margin: 0 auto; padding: 1rem; }

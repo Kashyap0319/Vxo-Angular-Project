@@ -1,6 +1,6 @@
 module.exports = {
+  // Temporarily removed Tailwind PostCSS plugin so the dev server can build.
   plugins: {
-    '@tailwindcss/postcss': {},
     autoprefixer: {},
   },
 };
