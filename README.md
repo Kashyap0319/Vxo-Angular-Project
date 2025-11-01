@@ -1,5 +1,31 @@
 # Demoapp
 
+## Implementation Notes
+
+### Filters & Infinite Scroll
+- **Filters:**
+	- There are three filter buttons: All, False, True.
+	- Clicking a filter resets the list and fetches todos from the first page for that filter.
+	- The filter is passed as a query param to the API (`completed=true` or `completed=false`).
+- **Infinite Scroll:**
+	- The app loads 10 items at a time using the API's `_start` and `_limit` params.
+	- An `IntersectionObserver` watches a sentinel div at the bottom of the list. When it becomes visible, the next page is loaded (if available).
+	- When a filter changes, the scroll and paging state reset.
+
+### Skeleton Loader & Error State
+- While loading, skeleton shimmer placeholders are shown using Tailwind utility classes.
+- If the API request fails, a simple error message is displayed.
+
+### Mobile UX & Styling
+- The UI uses Tailwind CSS for a clean, mobile-first layout (max width ~375px).
+- Buttons and list items are touch-friendly and spaced for mobile use.
+
+### Trade-offs & Assumptions
+- The API is assumed to be fast and reliable; no retry logic is implemented.
+- The infinite scroll loads 10 items at a time and stops when the API returns fewer than 10 items.
+- No global state management is used; all state is local to the items component.
+- The app is minimal and does not include authentication or advanced error handling.
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.19.
 
 ## Development server
